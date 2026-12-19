@@ -71,3 +71,8 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Student said:** (continuing from previous approval)
 **Done:** Updated guide-state.md and audit.md, preparing for staging and key check
 **Decision:** Staging files and checking for keys before commit
+
+## Finish complete, 2026-12-19T16:04:53Z
+**Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 4: deciding a claim in code"."
+**Done:** First commit completed (e214f74), now making final commit with updated state files
+**Decision:** Final staging and commit
