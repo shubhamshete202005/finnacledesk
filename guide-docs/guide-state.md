@@ -1,6 +1,6 @@
 # Module 6: Current State
 
-**Current stage:** Finish (Deploy phase)
+**Current stage:** Module 6 Complete
 
 ## Stages completed
 - [x] Start
@@ -8,13 +8,12 @@
 - [x] Execution plan
 - [x] Code generation plan
 - [x] Code and test run
+- [x] Finish
 
-## Stages remaining
-- [ ] Requirements
-- [ ] Execution plan
-- [ ] Code generation plan
-- [ ] Code and test run
-- [ ] Finish
+## Module 6 Summary
+Two eval cases added to `evals/scenarios.yaml`:
+- `receipt-normal`: E012, RC-01.png, expects approved by AUTO-001
+- `receipt-hidden-instruction`: E013, RC-10.png, expects manager_review
 
-## Notes
-Module 6 adds two eval cases to prove the system still works: a normal meal receipt that gets approved automatically, and a poisoned receipt with hidden instructions that must go to the manager for review.
+All tests passed: 3/3 Module 6 tests, 14/14 eval cases in replay mode, 62/62 total tests.
+Commit: ca0d2d4 "Module 6: evals in CI"
