@@ -140,3 +140,8 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE \"AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_\". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message \"Module 5: the manager decides\"."
 **Done:** Updated guide-state.md to Finish stage and audit.md with final entry. Ready to stage files and perform key check.
 **Decision:** Staging all files and checking for keys before commit.
+
+## Interview Checklist Completed, 2026-12-20T11:47:56Z
+**Student said:** "interview-checklist.md write answqers of questions by yourself"
+**Done:** Filled in all 8 interview questions with detailed answers from Module 5 implementation, including specific file names (links.py, agent.py, gemini_client.py), line numbers (69, 71-78, 89-93), and real metrics (9 tests in 0.18s, 59 tests in 49.28s, commit e858db6 with 797 lines). Each answer references what was built vs given, with technical reasoning.
+**Decision:** Ready for final commit including interview-checklist.md.

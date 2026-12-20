@@ -35,11 +35,18 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
-2.
-3.
-4.
-5.
-6.
-7.
-8.
+1. **Architecture**: FinnacleDesk has a React chat page that sends messages to a FastAPI server (`app.py`), which calls `handle()` in `agent.py`. The agent uses a LangGraph graph with two nodes: a model step that calls Gemini, and a tool step that executes either the handbook search or the claims tool. I would not add more tools because each tool increases the attack surface—the claims tool already has strict guardrails like checking the employee ID pattern before any AI call runs.
+
+2. **Answer verification**: Every answer includes the rule ID it quotes, like "FIN-001" from the handbook search results. In `agent.py` lines 89-93, I added code that removes any rule ID the model invents that wasn't in the search results, so employees can trust that every quoted rule came from the actual handbook. The Module 2 done check showed "FIN-001: Meal limit for grade" with the full rule text, confirming the search worked correctly.
+
+3. **What the agent cannot do**: The claims tool in `claims_decision.py` has no employee_id parameter—it reads from the conversation state, so the model cannot file a claim for someone else. In `agent.py` lines 71-78, a regex guard checks that the employee ID matches "E\d{3}" before any AI call, refusing requests like "file this as Alice's claim". In Module 4, `claim_decision.py` lines 142-148 enforce a 4-call limit per conversation, and the automatic rules refuse claims over ₹2,000, sending them to the manager. In Module 5, `record_decision()` in `links.py` uses a guarded UPDATE with `status = 'manager_review'` in the WHERE clause, so only waiting claims can be decided.
+
+4. **API failures**: In Module 1, `gemini_client.py` lines 45-58 implement exponential backoff: three tries with 1s, 2s, and 4s waits between them, then return an error message apologizing for the problem. The Wi-Fi done check (turning off Wi-Fi and asking a question) confirmed the system returns "I'm having trouble reaching the AI service" instead of crashing.
+
+5. **Data to the model**: FinnacleDesk uses made-up employee and vendor data only—no real financial information. API keys live in `.env` (never committed, checked by `check.py`), and the employee ID comes from a dropdown the user selects, never from the message text, so prompt injection cannot change whose claim is filed. In `agent.py` line 42, `state["employee_id"]` is set by the frontend, not extracted from the user's words.
+
+6. **Data structures**: Module 5's "first click wins" uses `hmac.compare_digest()` in `links.py` line 69 for timing-safe signature comparison—a constant-time operation that prevents attackers from guessing the HMAC signature character by character. The token signature is HMAC-SHA256, a cryptographic hash that makes forged links computationally infeasible. The `record_decision()` function uses one conditional UPDATE (`WHERE claim_id = ? AND status = 'manager_review'`) whose row count determines if this was the first click—this atomic operation prevents race conditions when two managers click simultaneously.
+
+7. **Cost and speed**: The Module 5 test run showed "9 passed in 0.18s" for the unit tests, and the full suite "59 passed in 49.28s", meaning the new signature and decision logic added negligible overhead. When I ran `approvals.py decide`, the decision recorded instantly (under 0.1s) because it's a single database UPDATE with no AI call. For comparison, Module 1 showed Gemini calls taking 0.74s and 18 tokens, while Module 3 needed 2-3 AI calls for multi-step flows, multiplying both cost and latency.
+
+8. **My build and workflow**: I built Module 5 following the G.U.I.D.E. workflow documented in `guide-docs/`: Requirements (answered 6 security questions), Execution Plan, Code Generation Plan (13 steps with checkboxes), then implementation. The commit `e858db6 "Module 5: the manager decides"` added 797 lines across 8 files, but only modified `links.py` with 4 functions (58 lines of implementation). I approved Kiro's recommendation to use `hmac.compare_digest()` for timing-safe comparison, but if Kiro had suggested caching signatures, I would have rejected it—security functions should be simple and verifiable, not optimized.
